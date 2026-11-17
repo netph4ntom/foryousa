@@ -128,3 +128,4 @@ export function Lightbox({ isOpen, photo, onClose }) {
     </AnimatePresence>
   );
 }
+

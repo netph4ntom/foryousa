@@ -47,3 +47,4 @@ export function useSwipe({ onSwipeLeft, onSwipeRight, threshold = 40 } = {}) {
     onTouchEnd,
   };
 }
+

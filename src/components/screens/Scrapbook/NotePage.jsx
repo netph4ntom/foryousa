@@ -143,3 +143,4 @@ export function NotePage({ page }) {
     </div>
   );
 }
+
