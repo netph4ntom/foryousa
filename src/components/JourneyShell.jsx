@@ -1,0 +1,124 @@
+// src/components/JourneyShell.jsx
+import { motion, AnimatePresence } from "motion/react";
+import { useJourney } from "../state/useJourney";
+import { useReducedMotion } from "../hooks/useReducedMotion";
+import { ProgressDots } from "./ProgressDots";
+import { copy } from "../content";
+import { config } from "../config";
+
+export function JourneyShell({ children }) {
+  const { state, canGoBack, back } = useJourney();
+  const reducedMotion = useReducedMotion();
+
+  const transitionDuration = (config.timings?.screenTransitionMs || 400) / 1000;
+
+  const transitionVariants = reducedMotion
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0 },
+      }
+    : {
+        initial: { opacity: 0, y: 12 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -12 },
+      };
+
+  return (
+    <div className="app-viewport">
+      <header
+        style={{
+          width: "100%",
+          maxWidth: "var(--column-max)",
+          marginInline: "auto",
+          padding: "var(--space-3) var(--space-4)",
+          display: "grid",
+          gridTemplateColumns: "44px 1fr 44px",
+          alignItems: "center",
+          minHeight: "56px",
+          zIndex: 10,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center" }}>
+          {canGoBack ? (
+            <button
+              type="button"
+              onClick={back}
+              aria-label={copy.ui.back}
+              style={{
+                width: "44px",
+                height: "44px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "var(--brown)",
+                borderRadius: "var(--radius-sm)",
+                fontSize: "20px",
+                padding: 0,
+              }}
+            >
+              ←
+            </button>
+          ) : (
+            <div style={{ width: "44px", height: "44px" }} aria-hidden="true" />
+          )}
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <ProgressDots />
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          {/* Mute button placeholder for config.features.music */}
+          {config.features?.music ? (
+            <button
+              type="button"
+              aria-label="Toggle sound"
+              style={{
+                width: "44px",
+                height: "44px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "var(--brown)",
+                borderRadius: "var(--radius-sm)",
+                fontSize: "18px",
+                opacity: 0.6,
+                padding: 0,
+              }}
+              title="Music will be enabled in milestone 5"
+            >
+              ♪
+            </button>
+          ) : (
+            <div style={{ width: "44px", height: "44px" }} aria-hidden="true" />
+          )}
+        </div>
+      </header>
+
+      <main className="column">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={state.stage}
+            variants={transitionVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={{
+              duration: transitionDuration,
+              ease: "easeOut",
+            }}
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              width: "100%",
+            }}
+          >
+            {children}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+    </div>
+  );
+}
