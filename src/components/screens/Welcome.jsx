@@ -20,14 +20,26 @@ export function Welcome() {
   const [showHintBubble, setShowHintBubble] = useState(false);
   const [isAwake, setIsAwake] = useState(false);
 
-  const handleStart = async () => {
-    // Start background music on the very first user tap
-    musicController.play();
-
-    if (!state.sessionId) {
-      const id = await startSession({ isReplay: state.isReplay });
-      setSession({ sessionId: id, isReplay: state.isReplay });
+  const handleStart = () => {
+    // 1. Play background music (caught silently if blocked by autoplay)
+    try {
+      musicController.play();
+    } catch {
+      // Ignore
     }
+
+    // 2. Start session in background (non-blocking)
+    if (!state.sessionId) {
+      startSession({ isReplay: state.isReplay })
+        .then((id) => {
+          if (id) {
+            setSession({ sessionId: id, isReplay: state.isReplay });
+          }
+        })
+        .catch(() => {});
+    }
+
+    // 3. Immediately advance to next screen
     next();
   };
 
@@ -114,14 +126,32 @@ export function Welcome() {
         </p>
       </div>
 
-      {/* Center Cat & Speech Bubble */}
+      {/* Center Cat & Speech Bubble (tapping either wakes the cat) */}
       <div
+        role={!isAwake ? "button" : undefined}
+        tabIndex={!isAwake ? 0 : undefined}
+        onClick={!isAwake ? handleWakeUp : undefined}
+        onKeyDown={
+          !isAwake
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleWakeUp();
+                }
+              }
+            : undefined
+        }
+        aria-label={!isAwake ? copy.welcome.tapHint : undefined}
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           marginBlock: "var(--space-4)",
+          cursor: !isAwake ? "pointer" : "default",
+          outline: "none",
+          userSelect: "none",
+          touchAction: "manipulation",
         }}
       >
         <div style={{ minHeight: "52px", display: "flex", alignItems: "flex-end", marginBottom: "var(--space-2)" }}>
@@ -142,7 +172,6 @@ export function Welcome() {
         <CatCharacter
           state={catState}
           alt={copy.welcome.catAlt}
-          onClick={!isAwake ? handleWakeUp : undefined}
           size={190}
         />
       </div>

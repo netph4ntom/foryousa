@@ -1,9 +1,10 @@
 // src/lib/session.js
 import { supabase } from "./supabase.js";
 import { saveSessionId } from "./storage.js";
+import { generateUUID } from "./uuid.js";
 
 export async function startSession({ isReplay = false } = {}) {
-  const id = crypto.randomUUID();
+  const id = generateUUID();
   saveSessionId(id);
 
   if (!supabase) return id;
@@ -43,4 +44,3 @@ export async function reportProgress({
     // Non-blocking catch
   }
 }
-

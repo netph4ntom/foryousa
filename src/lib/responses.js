@@ -1,5 +1,6 @@
 // src/lib/responses.js
 import { supabase } from "./supabase.js";
+import { generateUUID } from "./uuid.js";
 
 export async function saveAnswer({ sessionId, questionType, answer }) {
   if (!supabase || !sessionId) {
@@ -7,7 +8,7 @@ export async function saveAnswer({ sessionId, questionType, answer }) {
   }
 
   const row = {
-    id: crypto.randomUUID(),
+    id: generateUUID(),
     session_id: sessionId,
     question_type: questionType, // 'daily_mood' | 'connection'
     answer: String(answer).trim().slice(0, 200),
@@ -45,7 +46,7 @@ export async function saveGuestbook({ sessionId, nickname, message }) {
   const nick = String(nickname || "").trim().slice(0, 40) || null;
 
   const row = {
-    id: crypto.randomUUID(),
+    id: generateUUID(),
     session_id: sessionId || null,
     nickname: nick,
     message: msg,
@@ -61,4 +62,3 @@ export async function saveGuestbook({ sessionId, nickname, message }) {
     return { ok: false, reason: err?.message || "network_error" };
   }
 }
-

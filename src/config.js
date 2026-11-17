@@ -4,8 +4,8 @@
 
 export const config = {
   // TODO(owner): fill these in before Milestone 2
-  recipientName: "TODO_NAME",
-  senderName: "TODO_YOUR_NAME",
+  recipientName: "palisa",
+  senderName: "dapit",
 
   features: {
     curiosity: true, // set false to skip stage 6 entirely
