@@ -101,3 +101,4 @@ export function Confetti({ durationMs = 3500 }) {
     />
   );
 }
+
