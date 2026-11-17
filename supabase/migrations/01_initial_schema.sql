@@ -73,3 +73,4 @@ $$;
 
 revoke all on function public.update_session_progress from public;
 grant execute on function public.update_session_progress to anon;
+

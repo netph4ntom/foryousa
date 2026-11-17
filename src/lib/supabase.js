@@ -14,3 +14,4 @@ export const supabase = url && key
       },
     })
   : null; // Offline mode fallback: journey continues smoothly without throwing errors
+

@@ -43,3 +43,4 @@ export async function reportProgress({
     // Non-blocking catch
   }
 }
+

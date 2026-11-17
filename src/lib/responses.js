@@ -61,3 +61,4 @@ export async function saveGuestbook({ sessionId, nickname, message }) {
     return { ok: false, reason: err?.message || "network_error" };
   }
 }
+
