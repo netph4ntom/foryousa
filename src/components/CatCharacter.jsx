@@ -81,3 +81,4 @@ export function CatCharacter({
     </motion.div>
   );
 }
+
