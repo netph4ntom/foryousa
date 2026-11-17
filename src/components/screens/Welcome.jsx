@@ -10,6 +10,7 @@ import { CatCharacter } from "../CatCharacter";
 import { SpeechBubble } from "../SpeechBubble";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { startSession } from "../../lib/session";
+import { musicController } from "../../lib/audio";
 
 export function Welcome() {
   const { state, setSession, next } = useJourney();
@@ -20,6 +21,9 @@ export function Welcome() {
   const [isAwake, setIsAwake] = useState(false);
 
   const handleStart = async () => {
+    // Start background music on the very first user tap
+    musicController.play();
+
     if (!state.sessionId) {
       const id = await startSession({ isReplay: state.isReplay });
       setSession({ sessionId: id, isReplay: state.isReplay });

@@ -1,14 +1,23 @@
 // src/components/JourneyShell.jsx
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useJourney } from "../state/useJourney";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { ProgressDots } from "./ProgressDots";
 import { copy } from "../content";
 import { config } from "../config";
+import { musicController } from "../lib/audio";
 
 export function JourneyShell({ children }) {
   const { state, canGoBack, back } = useJourney();
   const reducedMotion = useReducedMotion();
+  const [isMuted, setIsMuted] = useState(() => musicController.getMuted());
+
+  useEffect(() => {
+    return musicController.subscribe(({ isMuted: muted }) => {
+      setIsMuted(muted);
+    });
+  }, []);
 
   const transitionDuration = (config.timings?.screenTransitionMs || 400) / 1000;
 
@@ -69,11 +78,12 @@ export function JourneyShell({ children }) {
         </div>
 
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
-          {/* Mute button placeholder for config.features.music */}
+          {/* Mute toggle button for background music */}
           {config.features?.music ? (
             <button
               type="button"
-              aria-label="Toggle sound"
+              onClick={() => musicController.toggleMute()}
+              aria-label={isMuted ? "Unmute sound" : "Mute sound"}
               style={{
                 width: "44px",
                 height: "44px",
@@ -83,12 +93,11 @@ export function JourneyShell({ children }) {
                 color: "var(--brown)",
                 borderRadius: "var(--radius-sm)",
                 fontSize: "18px",
-                opacity: 0.6,
+                cursor: "pointer",
                 padding: 0,
               }}
-              title="Music will be enabled in milestone 5"
             >
-              ♪
+              {isMuted ? "🔇" : "🔊"}
             </button>
           ) : (
             <div style={{ width: "44px", height: "44px" }} aria-hidden="true" />
