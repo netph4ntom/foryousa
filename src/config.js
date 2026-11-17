@@ -27,7 +27,7 @@ export const config = {
   // Find the Hidden Cat. Measure x/y/w/h from the FINAL artwork using ?debug=hotspot
   // (see .agents/skills/hidden-cat-hotspot/SKILL.md). Values are percent of the scene.
   game: {
-    roomSrc: "/rooms/room.webp",
+    roomSrc: "/rooms/room.svg",
     aspectRatio: "4 / 5",
     target: { x: 71.5, y: 63.0, w: 12, h: 10 }, // TODO(owner): placeholder, recalibrate
     minTapPx: 44,

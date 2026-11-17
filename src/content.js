@@ -56,6 +56,7 @@ export const copy = {
     title: "A little gift for you!",
     instruction: "Click the box to open it",
     openButton: "Open the Gift",
+    continueButton: "Continue",
     boxAlt: "A closed gift box with a pink ribbon",
     openedAlt: "The gift box is open",
   },
