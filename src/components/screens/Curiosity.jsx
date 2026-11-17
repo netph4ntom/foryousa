@@ -7,6 +7,7 @@ import { Button } from "../Button";
 import { CatCharacter } from "../CatCharacter";
 import { SpeechBubble } from "../SpeechBubble";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { saveAnswer } from "../../lib/responses";
 
 export function Curiosity() {
   const { state, answer, next } = useJourney();
@@ -23,6 +24,15 @@ export function Curiosity() {
     setSelectedOption(option);
     setIsSkipped(false);
     answer("connection", option);
+
+    // Save answer to Supabase if not in replay mode
+    if (!state.isReplay && state.sessionId) {
+      saveAnswer({
+        sessionId: state.sessionId,
+        questionType: "connection",
+        answer: option,
+      });
+    }
   };
 
   const handleSkip = () => {

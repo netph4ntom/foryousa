@@ -8,9 +8,10 @@ import { t } from "../../lib/interpolate";
 import { Button } from "../Button";
 import { CatCharacter } from "../CatCharacter";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { saveGuestbook } from "../../lib/responses";
 
 export function Guestbook() {
-  const { next } = useJourney();
+  const { state, next } = useJourney();
   const reducedMotion = useReducedMotion();
 
   const [nickname, setNickname] = useState("");
@@ -61,11 +62,18 @@ export function Guestbook() {
     lastSubmitTime.current = now;
     setIsSending(true);
 
-    // Milestone 3 simulation: 700ms simulated send
-    // In Milestone 4, this integrates with saveGuestbook() from src/lib/responses.js
     try {
-      await new Promise((resolve) => setTimeout(resolve, 700));
-      setIsSuccess(true);
+      const res = await saveGuestbook({
+        sessionId: state.sessionId,
+        nickname: trimmedNickname || null,
+        message: trimmedMessage,
+      });
+
+      if (res.ok) {
+        setIsSuccess(true);
+      } else {
+        setErrorMessage(copy.guestbook.error);
+      }
     } catch {
       // On error, keep text intact and show error message
       setErrorMessage(copy.guestbook.error);

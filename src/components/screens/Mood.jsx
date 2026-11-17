@@ -7,6 +7,7 @@ import { Button } from "../Button";
 import { CatCharacter } from "../CatCharacter";
 import { SpeechBubble } from "../SpeechBubble";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { saveAnswer } from "../../lib/responses";
 
 export function Mood() {
   const { state, answer, next } = useJourney();
@@ -20,6 +21,15 @@ export function Mood() {
   const handleSelect = (option) => {
     setSelectedId(option.id);
     answer("daily_mood", option.id);
+
+    // Save answer to Supabase if not in replay mode
+    if (!state.isReplay && state.sessionId) {
+      saveAnswer({
+        sessionId: state.sessionId,
+        questionType: "daily_mood",
+        answer: option.id,
+      });
+    }
   };
 
   return (

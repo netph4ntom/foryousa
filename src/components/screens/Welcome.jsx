@@ -9,14 +9,23 @@ import { Button } from "../Button";
 import { CatCharacter } from "../CatCharacter";
 import { SpeechBubble } from "../SpeechBubble";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { startSession } from "../../lib/session";
 
 export function Welcome() {
-  const { next } = useJourney();
+  const { state, setSession, next } = useJourney();
   const reducedMotion = useReducedMotion();
 
   const [catState, setCatState] = useState("sleeping"); // "sleeping" | "waking" | "idle"
   const [showHintBubble, setShowHintBubble] = useState(false);
   const [isAwake, setIsAwake] = useState(false);
+
+  const handleStart = async () => {
+    if (!state.sessionId) {
+      const id = await startSession({ isReplay: state.isReplay });
+      setSession({ sessionId: id, isReplay: state.isReplay });
+    }
+    next();
+  };
 
   const handleWakeUp = useCallback(() => {
     setIsAwake((prev) => {
@@ -145,7 +154,7 @@ export function Welcome() {
               transition={{ duration: 0.3 }}
               style={{ width: "100%" }}
             >
-              <Button onClick={next}>{copy.welcome.startButton}</Button>
+              <Button onClick={handleStart}>{copy.welcome.startButton}</Button>
             </motion.div>
           )}
         </AnimatePresence>
