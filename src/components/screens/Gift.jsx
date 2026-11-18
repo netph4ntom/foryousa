@@ -84,7 +84,7 @@ export function Gift() {
             {!isOpen ? (
               <motion.img
                 key="closed"
-                src="/gift/box-closed.svg"
+                src="/gift/box-closed.png"
                 alt={copy.gift.boxAlt}
                 width={210}
                 height={210}
@@ -101,7 +101,7 @@ export function Gift() {
             ) : (
               <motion.img
                 key="open"
-                src="/gift/box-open.svg"
+                src="/gift/box-open.png"
                 alt={copy.gift.openedAlt}
                 width={210}
                 height={210}
