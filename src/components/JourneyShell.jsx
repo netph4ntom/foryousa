@@ -83,7 +83,7 @@ export function JourneyShell({ children }) {
             <button
               type="button"
               onClick={() => musicController.toggleMute()}
-              aria-label={isMuted ? "Unmute sound" : "Mute sound"}
+              aria-label={isMuted ? copy.ui.muteOff : copy.ui.muteOn}
               style={{
                 width: "44px",
                 height: "44px",
@@ -92,12 +92,38 @@ export function JourneyShell({ children }) {
                 justifyContent: "center",
                 color: "var(--brown)",
                 borderRadius: "var(--radius-sm)",
-                fontSize: "18px",
+                fontSize: "20px",
                 cursor: "pointer",
                 padding: 0,
+                opacity: isMuted ? 0.5 : 1,
+                transition: "opacity var(--transition-fast)",
               }}
+              title={isMuted ? copy.ui.muteOff : copy.ui.muteOn}
             >
-              {isMuted ? "🔇" : "🔊"}
+              <span
+                style={{
+                  position: "relative",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  lineHeight: 1,
+                }}
+              >
+                ♪
+                {isMuted && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      width: "120%",
+                      height: "2px",
+                      backgroundColor: "var(--brown)",
+                      transform: "rotate(-45deg)",
+                      borderRadius: "1px",
+                    }}
+                  />
+                )}
+              </span>
             </button>
           ) : (
             <div style={{ width: "44px", height: "44px" }} aria-hidden="true" />

@@ -133,7 +133,7 @@ export function Finale() {
             {!isBlown ? (
               <motion.img
                 key="cake-lit"
-                src="/cats/cake-lit.svg"
+                src="/cats/cake-lit.png"
                 alt={copy.finale.cakeAlt}
                 width={200}
                 height={200}
@@ -154,7 +154,7 @@ export function Finale() {
             ) : (
               <motion.img
                 key="cake-blown"
-                src="/cats/cake-blown.svg"
+                src="/cats/cake-blown.png"
                 alt={t(copy.finale.greeting)}
                 width={200}
                 height={200}

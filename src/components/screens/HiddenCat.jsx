@@ -224,7 +224,7 @@ export function HiddenCat() {
             }}
           >
             <img
-              src="/cats/hidden-cat.svg"
+              src="/cats/hidden-cat.png"
               alt={copy.game.found}
               style={{ width: "100%", height: "100%", display: "block" }}
             />

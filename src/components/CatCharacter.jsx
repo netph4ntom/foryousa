@@ -3,10 +3,11 @@ import { motion } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
 const CAT_ASSETS = {
-  sleeping: "/cats/sleeping.svg",
-  waking: "/cats/waking.svg",
-  idle: "/cats/idle.svg",
-  happy: "/cats/happy.svg",
+  sleeping: "/cats/sleeping.png",
+  waking: "/cats/waking.png",
+  idle: "/cats/idle.png",
+  happy: "/cats/happy.png",
+  peeking: "/cats/peeking.png",
 };
 
 export function CatCharacter({
