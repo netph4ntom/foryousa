@@ -4,7 +4,7 @@
 
 export const config = {
   // TODO(owner): fill these in before Milestone 2
-  recipientName: "palisa",
+  recipientName: "someone",
   senderName: "dapit",
 
   features: {
