@@ -71,14 +71,15 @@ export const copy = {
     },
     pages: [
       // TODO(owner): replace with real photos (WebP, long side <= 1600px) and real captions.
-      { type: "photo", src: "/photos/01.webp", alt: "TODO describe the photo", caption: "TODO caption" },
+      { type: "photo", src: "/photos/01.jpeg", alt: "TODO describe the photo", caption: "TODO caption" },
       { type: "note",  text: "TODO a short, specific note: an inside joke or a thing you like about her." },
-      { type: "photo", src: "/photos/02.webp", alt: "TODO describe the photo", caption: "TODO caption" },
+      { type: "photo", src: "/photos/02.jpeg", alt: "TODO describe the photo", caption: "TODO caption" },
       { type: "note",  text: "TODO another short note." },
-      { type: "photo", src: "/photos/03.webp", alt: "TODO describe the photo", caption: "TODO caption" },
+      { type: "photo", src: "/photos/03.jpeg", alt: "TODO describe the photo", caption: "TODO caption" },
     ],
     // Final page: the long personal message. Make this the most personal text in the project.
     closing: {
+      header: "A Little Letter",
       message: "TODO(owner): write your personal message here. Be specific and sincere.",
       signature: "— from {sender}",
     },
@@ -131,6 +132,7 @@ export const copy = {
     },
     error: "Oops, your note didn't send. Your text is still here, please try again.",
     retryButton: "Try again",
+    successTitle: "Thank You!",
     success: "Your little note has been saved! Thank you for leaving something here.",
     successCatAlt: "The cat smiling happily",
     continueButton: "Continue",

@@ -131,6 +131,7 @@ export function journeyReducer(state, action) {
       return {
         ...state,
         stage: 1,
+        sessionId: null,
         isReplay: true,
         answers: {},
         gameAttempts: 0,

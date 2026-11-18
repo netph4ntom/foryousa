@@ -60,7 +60,7 @@ export function Lightbox({ isOpen, photo, onClose }) {
             padding: "var(--space-3) var(--space-3) var(--space-4)",
             borderRadius: "var(--radius-md)",
             maxWidth: "92vw",
-            maxHeight: "85vh",
+            maxHeight: "85dvh",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -101,7 +101,7 @@ export function Lightbox({ isOpen, photo, onClose }) {
             alt={photo.alt}
             style={{
               maxWidth: "100%",
-              maxHeight: "65vh",
+              maxHeight: "65dvh",
               objectFit: "contain",
               borderRadius: "var(--radius-sm)",
               display: "block",

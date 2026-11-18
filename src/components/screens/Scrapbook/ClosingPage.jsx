@@ -41,7 +41,7 @@ export function ClosingPage() {
           }}
         >
           <span style={{ fontSize: "14px", color: "var(--sage)", letterSpacing: "1px" }}>
-            A Little Letter
+            {copy.scrapbook.closing.header}
           </span>
           <span style={{ fontSize: "18px" }}>🌸</span>
         </div>

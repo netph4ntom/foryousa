@@ -36,6 +36,21 @@ export function Finale() {
         position: "relative",
       }}
     >
+      {/* Warm ambient background shift */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "radial-gradient(circle at 50% 50%, rgba(232, 217, 206, 0.5) 0%, rgba(247, 243, 235, 0) 70%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+
       {/* Confetti celebration burst */}
       {showConfetti && <Confetti />}
 
@@ -140,11 +155,11 @@ export function Finale() {
                 initial={
                   reducedMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, y: 15 }
+                    : { opacity: 0, x: -30, y: 8 }
                 }
-                animate={{ opacity: 1, y: 0 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
                 style={{
                   display: "block",
                   filter: "drop-shadow(0 8px 20px rgba(169, 100, 90, 0.2))",

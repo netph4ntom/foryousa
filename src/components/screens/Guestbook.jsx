@@ -141,7 +141,7 @@ export function Guestbook() {
                   marginBottom: "var(--space-2)",
                 }}
               >
-                Thank You!
+                {copy.guestbook.successTitle}
               </h2>
               <p
                 style={{

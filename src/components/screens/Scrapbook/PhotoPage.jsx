@@ -77,6 +77,9 @@ export function PhotoPage({ page, onOpenLightbox }) {
             src={page.src}
             alt={page.alt}
             loading="lazy"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
             style={{
               width: "100%",
               height: "100%",

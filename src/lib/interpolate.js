@@ -1,6 +1,6 @@
 // src/lib/interpolate.js
 // Replaces {name} and {sender} (and any other {key}) in copy strings.
-import { config } from "../config";
+import { config } from "../config.js";
 
 const defaults = {
   name: config.recipientName,

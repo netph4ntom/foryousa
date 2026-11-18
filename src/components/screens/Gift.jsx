@@ -115,22 +115,87 @@ export function Gift() {
         >
           <AnimatePresence mode="wait">
             {!isOpen ? (
-              <motion.img
-                key="closed"
-                src="/gift/box-closed.png"
-                alt={copy.gift.boxAlt}
-                width={210}
-                height={210}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-                style={{
-                  display: "block",
-                  filter: "drop-shadow(0 8px 16px rgba(89, 70, 56, 0.15))",
-                }}
-                draggable={false}
-              />
+              <div style={{ position: "relative", width: "210px", height: "210px" }}>
+                {!reducedMotion && (
+                  <>
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{
+                        scale: [0.8, 1.25, 0.8],
+                        opacity: [0.4, 1, 0.4],
+                        rotate: [0, 15, 0],
+                      }}
+                      transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+                      style={{
+                        position: "absolute",
+                        top: "-8px",
+                        right: "-4px",
+                        fontSize: "20px",
+                        color: "var(--rose-strong)",
+                        pointerEvents: "none",
+                        zIndex: 3,
+                      }}
+                    >
+                      ✨
+                    </motion.span>
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{
+                        scale: [1, 0.75, 1],
+                        opacity: [0.8, 0.3, 0.8],
+                        rotate: [0, -20, 0],
+                      }}
+                      transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut", delay: 0.6 }}
+                      style={{
+                        position: "absolute",
+                        bottom: "16px",
+                        left: "-12px",
+                        fontSize: "18px",
+                        color: "var(--rose)",
+                        pointerEvents: "none",
+                        zIndex: 3,
+                      }}
+                    >
+                      ✦
+                    </motion.span>
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{
+                        scale: [0.6, 1.1, 0.6],
+                        opacity: [0.3, 0.85, 0.3],
+                      }}
+                      transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut", delay: 1.1 }}
+                      style={{
+                        position: "absolute",
+                        top: "24px",
+                        left: "-8px",
+                        fontSize: "14px",
+                        color: "var(--rose-strong)",
+                        pointerEvents: "none",
+                        zIndex: 3,
+                      }}
+                    >
+                      ★
+                    </motion.span>
+                  </>
+                )}
+                <motion.img
+                  key="closed"
+                  src="/gift/box-closed.png"
+                  alt={copy.gift.boxAlt}
+                  width={210}
+                  height={210}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                  style={{
+                    display: "block",
+                    filter: "drop-shadow(0 8px 16px rgba(89, 70, 56, 0.15))",
+                  }}
+                  draggable={false}
+                />
+              </div>
             ) : (
               <motion.div
                 key="open-cat-stack"
