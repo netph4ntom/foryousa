@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { useJourney } from "../../../state/useJourney";
 import { copy } from "../../../content";
 import { config } from "../../../config";
-import { t } from "../../../lib/interpolate";
 import { useSwipe } from "../../../hooks/useSwipe";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
 import { Button } from "../../Button";
@@ -113,14 +112,6 @@ export function Scrapbook() {
     ? currentPage >= totalPages - 2
     : currentPage >= totalPages - 1;
 
-  // Page indicator text
-  const indicatorText = isDesktopSpread
-    ? `Pages ${currentPage + 1}-${Math.min(currentPage + 2, totalPages)} of ${totalPages}`
-    : t(copy.scrapbook.ui.pageIndicator, {
-        current: currentPage + 1,
-        total: totalPages,
-      });
-
   return (
     <div
       {...(!isDesktopSpread ? swipeHandlers : {})}
@@ -218,16 +209,6 @@ export function Scrapbook() {
           >
             ← {copy.scrapbook.ui.prev}
           </button>
-
-          <span
-            style={{
-              fontSize: "13px",
-              color: "var(--sage)",
-              fontWeight: "600",
-            }}
-          >
-            {indicatorText}
-          </span>
 
           <button
             type="button"
