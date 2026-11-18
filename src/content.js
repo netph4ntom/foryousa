@@ -59,6 +59,7 @@ export const copy = {
     continueButton: "Continue",
     boxAlt: "A closed gift box with a pink ribbon",
     openedAlt: "The gift box is open",
+    catSurprise: "Tadaa! Look what I prepared for you! ✨",
   },
 
   // ---------- Stage 5: Scrapbook ----------

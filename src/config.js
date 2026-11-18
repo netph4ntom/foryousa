@@ -20,6 +20,7 @@ export const config = {
   timings: {
     welcomeHintDelayMs: 2500,   // "tap me?" bubble appears
     welcomeFallbackMs: 6000,    // Let's Start appears even without a tap
+    giftAutoAdvanceMs: 2800,    // auto navigate to scrapbook after opening gift
     screenTransitionMs: 400,
     guestbookCooldownMs: 5000,  // prevents accidental double-send
   },
