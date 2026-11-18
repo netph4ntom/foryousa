@@ -29,7 +29,7 @@ export const config = {
   game: {
     roomSrc: "/rooms/room.jpg",
     aspectRatio: "1856 / 2304",
-    target: { x: 71.5, y: 63.0, w: 12, h: 10 }, // TODO(owner): placeholder, recalibrate
+    target: { x: 61.3, y: 66.3, w: 12, h: 10 },
     minTapPx: 44,
     hintAfterMisses: 3,
     sparkleAfterMisses: 6,
