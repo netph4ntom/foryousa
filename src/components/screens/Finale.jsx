@@ -155,7 +155,7 @@ export function Finale() {
                 initial={
                   reducedMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, x: -30, y: 8 }
+                    : { opacity: 0, x: 35, y: 8 }
                 }
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 exit={{ opacity: 0 }}
