@@ -339,7 +339,7 @@ export function Guestbook() {
                 <Button
                   type="submit"
                   disabled={isSending}
-                  style={{ width: "100%" }}
+                  style={{ width: "100%", maxWidth: "100%" }}
                 >
                   {isSending ? copy.guestbook.sending : copy.guestbook.sendButton}
                 </Button>
