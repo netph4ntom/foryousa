@@ -1,8 +1,30 @@
-node_modules
-dist
+# ── Dependencies & build output ─────────────────────
+node_modules/
+dist/
+
+# ── Environment / secrets ────────────────────────────
 .env
 .env.local
 .env.*.local
-*.log
+
+# ── OS junk ─────────────────────────────────────────
 .DS_Store
-scripts/rls-check.mjs
+Thumbs.db
+
+# ── Editor / IDE ─────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── Dev/agent tooling (tidak perlu di repo) ──────────
+.agents/
+docs/
+scripts/
+AGENTS.md
+README-SETUP.md
+.oxlintrc.json
