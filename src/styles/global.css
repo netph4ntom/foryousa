@@ -36,6 +36,10 @@ body {
   display: flex;
   flex-direction: column;
   flex: 1;
+  /* min-height needed so the absolute-positioned screen children
+     have a defined height to fill during cross-fade transitions */
+  min-height: 0;
+  position: relative;
 }
 
 h1, h2, h3, h4, h5, h6 {

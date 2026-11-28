@@ -136,8 +136,13 @@ export function JourneyShell({ children }) {
         </div>
       </header>
 
-      <main className="column">
-        <AnimatePresence mode="wait">
+      {/* Wrapping main in a relative container so exiting/entering screens
+          overlap in place — prevents the white flash that mode="wait" causes */}
+      <main
+        className="column"
+        style={{ position: "relative" }}
+      >
+        <AnimatePresence>
           <motion.div
             key={state.stage}
             variants={transitionVariants}
@@ -146,13 +151,13 @@ export function JourneyShell({ children }) {
             exit="exit"
             transition={enterTransition}
             style={{
-              flex: 1,
+              position: "absolute",
+              inset: 0,
               display: "flex",
               flexDirection: "column",
               width: "100%",
-              // Promote to GPU layer immediately — prevents compositor from
-              // rasterizing this subtree on the main thread during transitions.
               willChange: "opacity",
+              overflowY: "auto",
             }}
           >
             {children}
