@@ -1,4 +1,4 @@
-# 🐱 A Little Birthday Journey
+# A Little Birthday Journey
 
 A mobile-first, interactive birthday website — a personal gift for one special person. A cat character guides the visitor through 8 screens, each with its own little surprise.
 
@@ -6,7 +6,7 @@ A mobile-first, interactive birthday website — a personal gift for one special
 
 ---
 
-## ✨ The Journey
+## The Journey
 
 | # | Screen | What happens |
 |---|--------|-------------|
@@ -21,7 +21,7 @@ A mobile-first, interactive birthday website — a personal gift for one special
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Area | Choice |
 |------|--------|
@@ -35,7 +35,7 @@ A mobile-first, interactive birthday website — a personal gift for one special
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone & install
 
@@ -58,7 +58,7 @@ VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=your-anon-key-here
 ```
 
-> ⚠️ **Never** use the service role key here. The anon (publishable) key only.
+> **Never** use the service role key here. The anon (publishable) key only.
 
 ### 3. Set up the database
 
@@ -98,7 +98,7 @@ npm run dev
 
 ---
 
-## 📦 Build & Deploy
+## Build & Deploy
 
 ```bash
 npm run build   # outputs to dist/
@@ -108,7 +108,7 @@ Deploy the `dist/` folder to **Vercel** or **Netlify** as a static site. Add you
 
 ---
 
-## 🔒 Security Notes
+## Security Notes
 
 - RLS is enabled on every Supabase table — anonymous visitors can **INSERT only**
 - No visitor data is ever displayed back to visitors
@@ -118,7 +118,7 @@ Deploy the `dist/` folder to **Vercel** or **Netlify** as a static site. Add you
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -139,6 +139,6 @@ supabase/
 
 ---
 
-## 📜 License
+## License
 
 Private repository. Not for redistribution.
