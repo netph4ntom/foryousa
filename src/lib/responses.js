@@ -45,9 +45,12 @@ export async function saveGuestbook({ sessionId, nickname, message }) {
 
   const nick = String(nickname || "").trim().slice(0, 40) || null;
 
+  // Always send session_id as null to avoid FK violations.
+  // The session may have failed to persist in the DB even though the client
+  // holds a local UUID, which would cause a foreign key constraint error.
   const row = {
     id: generateUUID(),
-    session_id: sessionId || null,
+    session_id: null,
     nickname: nick,
     message: msg,
   };

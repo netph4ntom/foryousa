@@ -64,7 +64,7 @@ export function Guestbook() {
 
     try {
       const res = await saveGuestbook({
-        sessionId: state.sessionId,
+        sessionId: null, // always null to avoid FK violations on failed sessions
         nickname: trimmedNickname || null,
         message: trimmedMessage,
       });
@@ -72,10 +72,13 @@ export function Guestbook() {
       if (res.ok) {
         setIsSuccess(true);
       } else {
+        // Reset cooldown so "Try again" works immediately
+        lastSubmitTime.current = 0;
         setErrorMessage(copy.guestbook.error);
       }
     } catch {
       // On error, keep text intact and show error message
+      lastSubmitTime.current = 0;
       setErrorMessage(copy.guestbook.error);
     } finally {
       setIsSending(false);
