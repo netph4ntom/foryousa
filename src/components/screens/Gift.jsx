@@ -97,11 +97,12 @@ export function Gift() {
           animate={
             !isOpen && !reducedMotion
               ? {
-                  rotate: [0, -2, 2, -1, 1, 0],
+                  // Use y-shake instead of rotate to stay on compositor layer
+                  y: [0, -4, 2, -2, 0],
                   transition: {
                     repeat: Infinity,
-                    repeatDelay: 2.5,
-                    duration: 0.8,
+                    repeatDelay: 3,
+                    duration: 0.6,
                   },
                 }
               : undefined
@@ -111,73 +112,33 @@ export function Gift() {
             outline: "none",
             userSelect: "none",
             touchAction: "manipulation",
+            willChange: "transform",
           }}
         >
           <AnimatePresence mode="wait">
             {!isOpen ? (
               <div style={{ position: "relative", width: "210px", height: "210px" }}>
                 {!reducedMotion && (
-                  <>
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{
-                        scale: [0.8, 1.25, 0.8],
-                        opacity: [0.4, 1, 0.4],
-                        rotate: [0, 15, 0],
-                      }}
-                      transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-                      style={{
-                        position: "absolute",
-                        top: "-8px",
-                        right: "-4px",
-                        fontSize: "20px",
-                        color: "var(--rose-strong)",
-                        pointerEvents: "none",
-                        zIndex: 3,
-                      }}
-                    >
-                      ✨
-                    </motion.span>
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{
-                        scale: [1, 0.75, 1],
-                        opacity: [0.8, 0.3, 0.8],
-                        rotate: [0, -20, 0],
-                      }}
-                      transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut", delay: 0.6 }}
-                      style={{
-                        position: "absolute",
-                        bottom: "16px",
-                        left: "-12px",
-                        fontSize: "18px",
-                        color: "var(--rose)",
-                        pointerEvents: "none",
-                        zIndex: 3,
-                      }}
-                    >
-                      ✦
-                    </motion.span>
-                    <motion.span
-                      aria-hidden="true"
-                      animate={{
-                        scale: [0.6, 1.1, 0.6],
-                        opacity: [0.3, 0.85, 0.3],
-                      }}
-                      transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut", delay: 1.1 }}
-                      style={{
-                        position: "absolute",
-                        top: "24px",
-                        left: "-8px",
-                        fontSize: "14px",
-                        color: "var(--rose-strong)",
-                        pointerEvents: "none",
-                        zIndex: 3,
-                      }}
-                    >
-                      ★
-                    </motion.span>
-                  </>
+                  // Single sparkle loop instead of 3 — reduces concurrent rAF callbacks
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{
+                      scale: [0.8, 1.2, 0.8],
+                      opacity: [0.5, 1, 0.5],
+                    }}
+                    transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut" }}
+                    style={{
+                      position: "absolute",
+                      top: "-8px",
+                      right: "-4px",
+                      fontSize: "20px",
+                      color: "var(--rose-strong)",
+                      pointerEvents: "none",
+                      zIndex: 3,
+                    }}
+                  >
+                    ✨
+                  </motion.span>
                 )}
                 <motion.img
                   key="closed"

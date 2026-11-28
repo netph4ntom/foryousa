@@ -19,13 +19,22 @@ export function Confetti({ durationMs = 3500 }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    const dpr = window.devicePixelRatio || 1;
+    let width  = window.innerWidth;
+    let height = window.innerHeight;
 
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    const setSize = () => {
+      width  = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width  = width  * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width  = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.scale(dpr, dpr);
     };
+    setSize();
+
+    const handleResize = () => setSize();
     window.addEventListener("resize", handleResize);
 
     // Generate confetti particles

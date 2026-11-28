@@ -24,14 +24,15 @@ export function CatCharacter({
 
   const src = CAT_ASSETS[state] || CAT_ASSETS.idle;
 
-  // Gentle breathing idle animation for waking/idle/happy
+  // Gentle breathing idle animation for waking/idle/happy.
+  // Uses translateY (compositor-only) — no layout triggered.
   const breatheAnimation =
     !reducedMotion && state !== "sleeping"
       ? {
           y: [0, -3, 0],
           transition: {
             repeat: Infinity,
-            duration: 3,
+            duration: 3.5,  // slightly slower = fewer frames computed per second
             ease: "easeInOut",
           },
         }
@@ -59,6 +60,8 @@ export function CatCharacter({
         cursor: isClickable ? "pointer" : "default",
         userSelect: "none",
         touchAction: "manipulation",
+        // Promote to GPU layer when breathing animation is active
+        willChange: !reducedMotion && state !== "sleeping" ? "transform" : "auto",
         ...style,
       }}
       whileTap={isClickable && !reducedMotion ? { scale: 0.96 } : undefined}

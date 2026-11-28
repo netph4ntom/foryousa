@@ -62,8 +62,8 @@ export function Finale() {
               key="wish-prompt"
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
               style={{ marginTop: "var(--space-2)" }}
             >
               <h2
@@ -85,7 +85,7 @@ export function Finale() {
               key="birthday-greeting"
               initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+              transition={{ duration: 0.35 }}
               style={{ marginTop: "var(--space-2)" }}
             >
               <h1

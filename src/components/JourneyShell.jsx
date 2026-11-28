@@ -19,8 +19,10 @@ export function JourneyShell({ children }) {
     });
   }, []);
 
-  const transitionDuration = (config.timings?.screenTransitionMs || 400) / 1000;
+  const transitionMs = config.timings?.screenTransitionMs || 280;
 
+  // Only opacity — no y/x shift on the outer shell to avoid triggering layout
+  // on the entire page during transitions. Inner screens can still do their own motion.
   const transitionVariants = reducedMotion
     ? {
         initial: { opacity: 0 },
@@ -28,10 +30,13 @@ export function JourneyShell({ children }) {
         exit: { opacity: 0 },
       }
     : {
-        initial: { opacity: 0, y: 12 },
-        animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -12 },
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0 },
       };
+
+  const enterTransition = { duration: transitionMs / 1000, ease: "easeOut" };
+  const exitTransition  = { duration: (transitionMs * 0.6) / 1000, ease: "easeIn" };
 
   return (
     <div className="app-viewport">
@@ -139,15 +144,15 @@ export function JourneyShell({ children }) {
             initial="initial"
             animate="animate"
             exit="exit"
-            transition={{
-              duration: transitionDuration,
-              ease: "easeOut",
-            }}
+            transition={enterTransition}
             style={{
               flex: 1,
               display: "flex",
               flexDirection: "column",
               width: "100%",
+              // Promote to GPU layer immediately — prevents compositor from
+              // rasterizing this subtree on the main thread during transitions.
+              willChange: "opacity",
             }}
           >
             {children}

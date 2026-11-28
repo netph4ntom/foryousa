@@ -85,3 +85,14 @@ select {
   border-width: 0;
 }
 
+/* GPU compositing hints for animated layers.
+   Applied via inline willChange prop in motion components, but also
+   covering cat images and confetti which animate continuously. */
+.cat-anim {
+  will-change: transform;
+}
+img {
+  /* Prevent mobile browsers from decoding images on the main thread mid-animation */
+  content-visibility: auto;
+}
+
