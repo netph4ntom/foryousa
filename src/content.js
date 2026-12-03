@@ -71,16 +71,16 @@ export const copy = {
     },
     pages: [
       // TODO(owner): replace with real photos (WebP, long side <= 1600px) and real captions.
-      { type: "photo", src: "/photos/01.jpeg", alt: "TODO describe the photo", caption: "TODO caption" },
-      { type: "note",  text: "TODO a short, specific note: an inside joke or a thing you like about her." },
-      { type: "photo", src: "/photos/02.jpeg", alt: "TODO describe the photo", caption: "TODO caption" },
-      { type: "note",  text: "TODO another short note." },
-      { type: "photo", src: "/photos/03.jpeg", alt: "TODO describe the photo", caption: "TODO caption" },
+      { type: "photo", src: "/photos/01.jpeg", alt: "TODO describe the photo", caption: "Happy Birthday" },
+      { type: "note",  text: "Selamat bertambah umur sa, semoga diumur ke 21 ini semua hal baik datengnya keroyokan." },
+      { type: "photo", src: "/photos/02.jpeg", alt: "TODO describe the photo", caption: "foto fav" },
+      { type: "note",  text: "ndak tau mau bilang apa." },
+      { type: "photo", src: "/photos/03.jpeg", alt: "TODO describe the photo", caption: "sekali lihat" },
     ],
     // Final page: the long personal message. Make this the most personal text in the project.
     closing: {
       header: "A Little Letter",
-      message: "TODO(owner): write your personal message here. Be specific and sincere.",
+      message: "sebenernya banyak yang ingin kusampaikan tapi kayaknya mending nggak usah deh, jangan lupa senyum setiap hari!",
       signature: "— from {sender}",
     },
     ui: {
